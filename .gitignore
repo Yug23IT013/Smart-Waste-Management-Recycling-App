@@ -43,3 +43,56 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Node.js / Server related
+node_modules/
+*.npm
+.npm-debug.log
+.npm-cache/
+server/node_modules/
+dist/
+build/
+*.pem
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS files
+Thumbs.db
+.DS_Store
+ehthumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Flutter
+.flutter-plugins
+.flutter-plugins-dependencies
+.dart_tool/
+.packages
+.pub/
+pubspec.lock
+coverage/
+
+# Web
+web/favicon.png
+web/main.dart
+web/index.html
+web/manifest.json
+
+# Build output
+*.apk
+*.ipa
+*.dmg
+*.tar.gz
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

@@ -29,7 +29,6 @@ class _WasteLoggingScreenState extends State<WasteLoggingScreen> {
     _locationController.dispose();
     super.dispose();
   }
-
   void _submitWasteLog() {
     if (_quantity <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -55,6 +54,18 @@ class _WasteLoggingScreenState extends State<WasteLoggingScreen> {
         .then((success) {
           if (success && mounted) {
             _resetForm();
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Waste logged successfully!'),
+                backgroundColor: Colors.green,
+              ),
+            );
+            // Navigate back to home after 1.5 seconds
+            Future.delayed(const Duration(milliseconds: 1500), () {
+              if (mounted) {
+                Navigator.pop(context);
+              }
+            });
           }
         });
   }

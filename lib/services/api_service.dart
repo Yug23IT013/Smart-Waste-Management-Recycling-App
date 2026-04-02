@@ -35,12 +35,12 @@ class ApiService {
           'success': false,
           'error': error['message'] ?? 'Unknown error',
         };
-      }
-    } catch (e) {
-      logger.e('Exception uploading waste logs: $e');
+      }    } catch (e) {
+      // Server is offline - logs stay queued locally for later sync
+      logger.w('Server unavailable. Logs queued for sync when connection restored.');
       return {
         'success': false,
-        'error': 'Network error: $e',
+        'error': 'Server offline',
       };
     }
   }
@@ -63,12 +63,11 @@ class ApiService {
           'success': false,
           'error': 'Failed to fetch guidance',
         };
-      }
-    } catch (e) {
-      logger.e('Exception fetching waste guidance: $e');
+      }    } catch (e) {
+      logger.w('Failed to fetch waste guidance (server offline)');
       return {
         'success': false,
-        'error': 'Network error: $e',
+        'error': 'Server offline',
       };
     }
   }
@@ -91,12 +90,11 @@ class ApiService {
           'success': false,
           'error': 'Failed to fetch rewards',
         };
-      }
-    } catch (e) {
-      logger.e('Exception fetching reward points: $e');
+      }    } catch (e) {
+      logger.w('Failed to fetch reward points (server offline)');
       return {
         'success': false,
-        'error': 'Network error: $e',
+        'error': 'Server offline',
       };
     }
   }
